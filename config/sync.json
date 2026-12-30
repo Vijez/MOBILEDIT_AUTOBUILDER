@@ -1,0 +1,16 @@
+{
+  "project": "MOBILEDIT_AUTOBUILDER",
+  "repository": "Vijez/MobileI2VConsole",
+  "branch": "main",
+  "controller": "NanoMuse",
+  "compute": "Google Colab",
+  "source_model": "MobileDiT_300M.onnx",
+  "completed_blocks": 8,
+  "next_block": 9,
+  "sync": {
+    "scripts": "github",
+    "model_weights": "google_drive",
+    "checkpoints": "google_drive",
+    "reports": "github"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project": "MOBILEDIT_AUTOBUILDER",
+  "source_model": "MobileDiT_300M.onnx",
+  "architecture": "ARM64",
+  "python": "3.12",
+  "onnx": "1.24.0",
+  "completed_blocks": 8,
+  "next_block": 9,
+  "target_blocks": 30,
+  "execution_mode": "hybrid",
+  "controller": "NanoMuse",
+  "heavy_compute": "Google Colab"
+}

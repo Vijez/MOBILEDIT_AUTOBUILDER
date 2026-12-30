@@ -1,0 +1,30 @@
+# Model weights
+*.onnx
+*.onnx.data
+*.ort
+*.pth
+*.pt
+*.safetensors
+*.bin
+
+# Model and checkpoint directories
+models/
+weights/
+checkpoints/
+
+# Backups and logs
+*.bak
+*.log
+tools/mobiledit_autobuilder/backups/
+tools/mobiledit_autobuilder/logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+mobiledit_env/
+
+# Temporary files
+*.tmp
+.autopatch_*
