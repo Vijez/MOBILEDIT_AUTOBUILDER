@@ -1,3 +1,4 @@
+from pathlib import Path
 import re
 import onnx
 from collections import defaultdict, Counter
@@ -63,6 +64,15 @@ def detect_attention(model_path):
             "operators": dict(data["operators"])
         }
 
+    output_dir = Path("reports")
+    output_dir.mkdir(exist_ok=True)
+    output_path = output_dir / "attention_report.json"
+    output_path.write_text(
+        __import__("json").dumps(report, indent=2),
+        encoding="utf-8"
+    )
+
+    print("Report saved:", output_path)
     print("========== ATTENTION DETECTOR v0.3 ==========")
     print("Detected blocks:", report["detected_blocks"])
 
