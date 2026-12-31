@@ -27,8 +27,23 @@ def map_dependencies(model_path):
     consumers = defaultdict(list)
     node_blocks = {}
 
+    # Map initializer names to their transformer block IDs.
+    initializer_blocks = {}
+    for initializer in graph.initializer:
+        ids = PATTERN.findall(initializer.name)
+        if ids:
+            initializer_blocks[initializer.name] = sorted(
+                {int(block_id) for block_id in ids}
+            )
+
     for index, node in enumerate(graph.node):
-        node_blocks[index] = get_blocks(node)
+        blocks = set(get_blocks(node))
+
+        # Inherit block identity only from exact initializer inputs.
+        for input_name in node.input:
+            blocks.update(initializer_blocks.get(input_name, []))
+
+        node_blocks[index] = sorted(blocks)
 
         for output in node.output:
             producers[output] = index
